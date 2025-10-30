@@ -65,13 +65,27 @@ export class PushNotificationService extends TypedEmitter<PushNotificationServic
         return instance;
     }
 
-    setFirebaseConfig(gcmInfo: GcmClientInfo): void {
-        this.APP_PACKAGE = gcmInfo.android_client_info.package_name;
-        this.APP_ID = gcmInfo.mobilesdk_app_id;
-        this.APP_CERT_SHA1 = gcmInfo.android_client_info.certificates[0].sha1_fingerprint;
-        this.APP_SENDER_ID = gcmInfo.project_number;
-        this.FCM_PROJECT_ID = gcmInfo.project_id;
-        this.GOOGLE_API_KEY = gcmInfo.api_key[0].current_key;
+    setFirebaseConfig({
+        package_name,
+        mobilesdk_app_id,
+        sha1_fingerprint,
+        project_number,
+        project_id,
+        api_key
+    }: {
+        package_name: string;
+        mobilesdk_app_id: string;
+        sha1_fingerprint: string;
+        project_number: string;
+        project_id: string;
+        api_key: string;
+    }): void {
+        this.APP_PACKAGE = package_name;
+        this.APP_ID = mobilesdk_app_id;
+        this.APP_CERT_SHA1 = sha1_fingerprint;
+        this.APP_SENDER_ID = project_number;
+        this.FCM_PROJECT_ID = project_id;
+        this.GOOGLE_API_KEY = api_key;
     }
 
     private buildExpiresAt(expiresIn: string): number {
